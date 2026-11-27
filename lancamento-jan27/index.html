@@ -155,6 +155,48 @@ footer .brand{margin:0}
 footer .brand svg{width:32px;height:32px}
 footer .brand .word b,footer .brand .word span{font-size:15px;color:#fff}
 footer .brand .word .bar{height:20px}
+
+/* toggle */
+.viewbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
+.seg{display:inline-flex;padding:4px;border:1px solid var(--linha);border-radius:100px;background:#fff;gap:4px}
+.seg button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;font:600 13px/1 var(--font);letter-spacing:.06em;color:var(--cinza);padding:10px 18px;border-radius:100px;cursor:pointer}
+.seg button svg{width:16px;height:16px}
+.seg button:hover{color:var(--roxo-dark)}
+.seg button.on{background:linear-gradient(90deg,var(--roxo),var(--roxo-dark));color:#fff}
+.seg button:focus-visible{outline:2px solid var(--roxo);outline-offset:2px}
+.view{margin-top:4px}
+/* calendário grande */
+.bc-month{margin-top:26px;background:#fff;border:1px solid var(--linha);border-radius:20px;overflow:hidden}
+.bc-month h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--linha);text-transform:capitalize;font-size:20px}
+.bc-month h3 small{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--roxo)}
+.bc-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.bc-wd{padding:10px 10px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--roxo);background:var(--bg-soft);border-bottom:1px solid var(--linha)}
+.bc-day{min-height:118px;padding:8px;border-right:1px solid var(--linha);border-bottom:1px solid var(--linha);display:flex;flex-direction:column;gap:5px;position:relative;min-width:0}
+.bc-day:nth-child(7n){border-right:0}
+.bc-day.out{background:repeating-linear-gradient(135deg,#fff 0 8px,var(--bg-soft) 8px 16px)}
+.bc-day.cap{background:#F7F3FF}
+.bc-day.past{opacity:.45}
+.bc-day.today .num{background:var(--ink);color:#fff}
+.bc-day .top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.bc-day .num{font-size:13px;font-weight:700;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.bc-day .tag{font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--roxo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bc-ev{font-size:11.5px;font-weight:500;line-height:1.25;padding:5px 7px;border-radius:7px;border-left:3px solid var(--k);background:color-mix(in srgb,var(--k) 12%,#fff);color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bc-day[data-tip]{cursor:pointer}
+.bc-day[data-tip]:hover{box-shadow:inset 0 0 0 2px var(--roxo);z-index:1}
+.bc-day.big{background:linear-gradient(135deg,var(--roxo),var(--roxo-deep))}
+.bc-day.big .num,.bc-day.big .tag{color:#fff}
+.bc-day.big .bc-ev{background:rgba(255,255,255,.16);border-left-color:#fff;color:#fff;font-weight:600}
+@media(max-width:760px){
+  .bc-day{min-height:64px;padding:5px}
+  .bc-day .tag{display:none}
+  .bc-ev{font-size:0;padding:0;height:6px;border-left:0;background:var(--k);border-radius:3px}
+  .bc-wd{font-size:9px;padding:8px 4px;letter-spacing:.06em}
+}
+#tip{max-width:320px;padding:12px 14px;font-size:13px;line-height:1.45}
+#tip .tl{display:flex;gap:8px;align-items:flex-start;margin-top:7px}
+#tip .tl i{flex-shrink:0;width:9px;height:9px;border-radius:3px;margin-top:5px}
+#tip .tl em{font-style:normal;display:block;font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--roxo-light)}
+#tip .tl span{display:block;color:rgba(255,255,255,.7);font-size:12px}
 </style>
 </head>
 <body>
@@ -192,9 +234,30 @@ footer .brand .word .bar{height:20px}
 <section>
   <div class="wrap">
     <div class="eyebrow">Visão geral</div>
-    <h2>O lançamento em uma linha do tempo</h2>
-    <p class="lead">Do planejamento até o fechamento das vendas do produto. A linha escura marca o dia de hoje.</p>
-    <div class="gantt"><div class="g-inner" id="gantt"></div></div>
+    <h2>O lançamento do começo ao fim</h2>
+    <p class="lead">Do planejamento até o fechamento das vendas do produto. Escolha como quer ver: <b>por linha</b>, com cada etapa em uma faixa, ou <b>no calendário</b>, dia a dia. Passe o mouse para ver os detalhes.</p>
+    <div class="viewbar">
+      <div class="seg" role="tablist" aria-label="Modo de visualização">
+        <button type="button" role="tab" class="on" data-view="linha" aria-selected="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M8 12h12M4 18h7"/></svg>Por linha</button>
+        <button type="button" role="tab" data-view="cal" aria-selected="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Calendário</button>
+      </div>
+      <div class="legend" style="margin-top:0">
+        <span><i style="background:var(--brito)"></i>Brito Mídias</span>
+        <span><i style="background:var(--cliente)"></i>Aurélia</span>
+        <span><i style="background:var(--juntos)"></i>Juntos</span>
+        <span><i style="background:var(--evento)"></i>Evento</span>
+        <span><i style="background:var(--roxo-xlight);outline:1px solid #D9CCFB"></i>Captação ativa</span>
+      </div>
+    </div>
+    <div id="view-linha" class="view">
+      <div class="gantt"><div class="g-inner" id="gantt"></div></div>
+      <p class="small" style="margin-top:10px">A linha escura marca o dia de hoje.</p>
+    </div>
+    <div id="view-cal" class="view" hidden>
+      <div id="bigcal"></div>
+    </div>
   </div>
 </section>
 
@@ -410,22 +473,6 @@ footer .brand .word .bar{height:20px}
   </div>
 </section>
 
-<!-- CALENDÁRIO -->
-<section>
-  <div class="wrap">
-    <div class="eyebrow">Calendário</div>
-    <h2>Dia a dia</h2>
-    <p class="lead">Passe o mouse sobre um dia marcado para ver o que acontece. A linha roxa embaixo do dia indica captação ativa.</p>
-    <div class="legend">
-      <span><i style="background:var(--brito)"></i>Brito Mídias</span>
-      <span><i style="background:var(--cliente)"></i>Aurélia</span>
-      <span><i style="background:var(--juntos)"></i>Juntos / reunião</span>
-      <span><i style="background:var(--evento)"></i>Evento</span>
-    </div>
-    <div class="months" id="months"></div>
-  </div>
-</section>
-
 <!-- CHECKLIST -->
 <section>
   <div class="wrap">
@@ -529,32 +576,90 @@ const ev={
  '2027-01-23':[['e','Fim previsto das vendas do produto']],
  '2027-01-25':[['j','Início previsto da entrega (a definir)']]
 };
-const capA=D(2026,12,10), capZ=D(2027,1,16);
+const WHO={b:'Brito Mídias',c:'Aurélia',j:'Juntos',e:'Evento'};
+const DET={
+ '2026-11-28':'Acessos das plataformas, informações do negócio e início da estratégia. Se não der, passa para 01/12 às 17h.',
+ '2026-12-01':'Data alternativa para a 1ª reunião, ou 2ª reunião de estratégia.',
+ '2026-12-02':'Só acontece se a estratégia não fechar na 1ª reunião. Opção: 02 ou 03/12 às 17h.',
+ '2026-12-03':'Só acontece se a estratégia não fechar na 1ª reunião. Opção: 02 ou 03/12 às 17h.',
+ '2026-12-04':'Copy da página do evento e roteiros dos criativos para a Aurélia produzir.',
+ '2026-12-09':'Página construída e vídeos editados entregues. Brito Mídias finaliza pixel, UTMs e campanhas.',
+ '2026-12-10':'Campanhas de venda do ingresso no ar. Captação vai até o dia do evento.',
+ '2026-12-11':'A partir de hoje, relatório de vendas todos os dias: investimento, vendas e custo por venda.',
+ '2026-12-14':'Dashboard montado com as primeiras vendas. Começa a produção dos 5 lembretes e 6 aquecimentos.',
+ '2026-12-15':'Reunião semanal de acompanhamento do lançamento, se a Aurélia quiser.',
+ '2026-12-23':'Ideal ter lembretes e aquecimentos prontos antes do Natal.',
+ '2027-01-04':'Semana limite (04 a 08/01) para entregar lembretes e aquecimentos.',
+ '2027-01-16':'Aula ao vivo para quem comprou o ingresso, com a oferta do produto principal. Encerra a captação.',
+ '2027-01-23':'Fim previsto do carrinho do produto, pelo menos 1 semana depois da aula.',
+ '2027-01-25':'Início da entrega do produto. Calendário a definir com a Aurélia.'
+};
+const capA=D(2026,12,10), capZ=D(2027,1,16), evDay=D(2027,1,16);
 const mNames=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const wdNames=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'];
 const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-let mh='';
+const dd=d=>`${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`;
+const esc=t=>t.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const subt={10:'Planejamento',11:'Recursos e captação',0:'Reta final e evento'};
+let bc='';
 [[2026,10],[2026,11],[2027,0]].forEach(([y,m])=>{
-  const first=new Date(y,m,1), n=new Date(y,m+1,0).getDate();
-  mh+=`<div class="month"><h3>${mNames[m]} ${y}</h3><div class="mgrid">`+['D','S','T','Q','Q','S','S'].map(w=>`<div class="wd">${w}</div>`).join('');
-  for(let i=0;i<first.getDay();i++) mh+='<div class="day empty"></div>';
-  for(let d=1;d<=n;d++){
-    const dt=new Date(y,m,d), k=key(dt), e=ev[k]||[];
-    if(m===10 && d<22){continue}
-    const cls=['day']; if(dt>=capA&&dt<=capZ) cls.push('cap'); if(k==='2027-01-16') cls.push('big'); if(dt<today) cls.push('past');
-    const tip=e.length?` data-tip="${String(d).padStart(2,'0')}/${String(m+1).padStart(2,'0')}||${e.map(x=>x[1]).join('||')}"`:'';
-    const pips=e.length&&!cls.includes('big')?`<span class="pips">${e.map(x=>`<i style="background:${C[x[0]]}"></i>`).join('')}</span>`:'';
-    mh+=`<div class="${cls.join(' ')}"${tip}>${d}${pips}</div>`;
+  const first=new Date(y,m,1), last=new Date(y,m+1,0);
+  // November: start at the week of 22/11
+  let cur = m===10 ? new Date(2026,10,22) : new Date(y,m,1-first.getDay());
+  const stop = new Date(y,m,last.getDate()+(6-last.getDay()));
+  bc+=`<div class="bc-month"><h3>${mNames[m]} ${y}<small>${subt[m]}</small></h3><div class="bc-grid">`+wdNames.map(w=>`<div class="bc-wd"><span class="full">${w}</span></div>`).join('');
+  for(;cur<=stop;cur=new Date(cur.getFullYear(),cur.getMonth(),cur.getDate()+1)){
+    const k=key(cur), e=ev[k]||[], inM=cur.getMonth()===m;
+    const cls=['bc-day'];
+    if(!inM){bc+=`<div class="bc-day out"></div>`;continue}
+    const isCap=cur>=capA&&cur<=capZ;
+    if(isCap) cls.push('cap');
+    if(+cur===+evDay) cls.push('big');
+    if(cur<today) cls.push('past');
+    if(+cur===+today) cls.push('today');
+    let tag='';
+    if(isCap){const left=Math.round((evDay-cur)/864e5); tag= left===0?'dia do evento':`faltam ${left} dias`;}
+    const tipData = e.length ? ` data-tip="${esc(JSON.stringify({d:wdNames[cur.getDay()]+', '+dd(cur),cap:isCap,e,det:DET[k]||''}))}"` : '';
+    bc+=`<div class="${cls.join(' ')}"${tipData}><div class="top"><span class="num">${cur.getDate()}</span><span class="tag">${tag}</span></div>`+
+        e.map(x=>`<div class="bc-ev" style="--k:${C[x[0]]}">${esc(x[1])}</div>`).join('')+`</div>`;
   }
-  mh+='</div></div>';
+  bc+='</div></div>';
 });
-// November: only show from 22 to keep it compact
-mh=mh.replace(/(<h3>novembro 2026<\/h3><div class="mgrid">(?:<div class="wd">.<\/div>){7})(?:<div class="day empty"><\/div>)+/,'$1');
-document.getElementById('months').innerHTML=mh;
+document.getElementById('bigcal').innerHTML=bc;
+
+// toggle
+document.querySelectorAll('.seg button').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.seg button').forEach(b=>{b.classList.toggle('on',b===btn);b.setAttribute('aria-selected',b===btn)});
+  document.getElementById('view-linha').hidden = btn.dataset.view!=='linha';
+  document.getElementById('view-cal').hidden = btn.dataset.view!=='cal';
+}));
+
+// tooltips (calendário)
 const tipEl=document.getElementById('tip');
+function showTip(el){
+  const o=JSON.parse(el.dataset.tip);
+  tipEl.innerHTML=`<b>${o.d}</b>`+(o.cap?' <span style="color:var(--roxo-light);font-size:11px">· captação ativa</span>':'')+
+    o.e.map(x=>`<div class="tl"><i style="background:${C[x[0]]}"></i><div><em>${WHO[x[0]]}</em>${esc(x[1])}</div></div>`).join('')+
+    (o.det?`<div class="tl"><i style="background:transparent"></i><span>${esc(o.det)}</span></div>`:'');
+  tipEl.style.opacity=1;
+}
+function moveTip(x,y){tipEl.style.left=Math.min(x+14,innerWidth-340)+'px';tipEl.style.top=Math.min(y+14,innerHeight-tipEl.offsetHeight-10)+'px'}
 document.querySelectorAll('[data-tip]').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{const p=el.dataset.tip.split('||');tipEl.innerHTML=`<b>${p[0]}</b><br>`+p.slice(1).join('<br>');tipEl.style.opacity=1});
-  el.addEventListener('mousemove',ev=>{tipEl.style.left=Math.min(ev.clientX+14,innerWidth-300)+'px';tipEl.style.top=(ev.clientY+14)+'px'});
+  el.addEventListener('mouseenter',()=>showTip(el));
+  el.addEventListener('mousemove',ev=>moveTip(ev.clientX,ev.clientY));
   el.addEventListener('mouseleave',()=>tipEl.style.opacity=0);
+  el.addEventListener('click',ev=>{showTip(el);const r=el.getBoundingClientRect();moveTip(r.left,r.bottom-10)});
+});
+document.addEventListener('scroll',()=>tipEl.style.opacity=0,{passive:true});
+
+// tooltips (linha)
+document.querySelectorAll('.g-row').forEach((row,i)=>{
+  const r=rows[i];
+  const per = +r.a===+r.z ? dd(r.a) : `${dd(r.a)} a ${dd(r.z)}`;
+  row.dataset.tip2='1';
+  row.addEventListener('mouseenter',()=>{tipEl.innerHTML=`<b>${r.l}</b><div class="tl"><i style="background:${C[r.c]}"></i><div><em>${WHO[r.c]}</em>${per}</div></div><div class="tl"><i style="background:transparent"></i><span>${r.s}</span></div>`;tipEl.style.opacity=1});
+  row.addEventListener('mousemove',ev=>moveTip(ev.clientX,ev.clientY));
+  row.addEventListener('mouseleave',()=>tipEl.style.opacity=0);
 });
 </script>
 </body>
