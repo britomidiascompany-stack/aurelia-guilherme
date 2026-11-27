@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lançamento Pago · Aurélia Guilherme · Cronograma</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#0a0a0a;--surface:#141218;--surface-2:#1d1a24;--line:rgba(255,255,255,.09);
+  --fg:#fff;--fg-2:#c9c4d6;--muted:#8a8499;
+  --accent:#8b5cf6;--accent-2:#c4b5fd;--accent-deep:#4c1d95;
+  --brito:#8b5cf6;--cliente:#f59e0b;--juntos:#34d399;--evento:#f43f5e;
+  --font:'Poppins','Segoe UI',system-ui,sans-serif;color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(34px,6vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1.02}
+h1 span{color:var(--accent)}
+h2{font-size:clamp(24px,3.4vw,36px);font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:8px 0 14px}
+h3{font-size:17px;font-weight:700;line-height:1.25}
+.lead{font-size:clamp(15px,1.6vw,18px);color:var(--fg-2);max-width:68ch;font-weight:300}
+.lead b{color:var(--fg);font-weight:600}
+.small{font-size:13px;color:var(--muted)}
+/* hero */
+.hero{padding:72px 0 48px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:34px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.kpi b{display:block;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--accent-2);line-height:1.1}
+.kpi span{font-size:13px;color:var(--fg-2)}
+.kpi.ev b{color:var(--evento)}
+/* legend */
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--fg-2);margin-top:18px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.who{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.who.b{background:rgba(139,92,246,.18);color:var(--accent-2)}
+.who.c{background:rgba(245,158,11,.16);color:#fcd34d}
+.who.j{background:rgba(52,211,153,.15);color:#6ee7b7}
+.who.e{background:rgba(244,63,94,.18);color:#fda4af}
+/* gantt */
+.gantt{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px;overflow-x:auto}
+.g-inner{min-width:820px}
+.g-head,.g-row{display:grid;grid-template-columns:210px 1fr;align-items:center}
+.g-head .scale{position:relative;height:34px}
+.g-head .scale span{position:absolute;top:0;font-size:11px;color:var(--muted);transform:translateX(-50%);white-space:nowrap}
+.g-head .scale span.m{top:16px;font-weight:700;color:var(--fg-2);transform:none}
+.g-row{padding:7px 0;border-top:1px solid var(--line)}
+.g-row .lbl{font-size:13px;font-weight:600;padding-right:12px;line-height:1.25}
+.g-row .lbl small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+.g-row .track{position:relative;height:26px}
+.g-row .bar{position:absolute;top:3px;height:20px;border-radius:6px}
+.g-row .dot{position:absolute;top:1px;width:24px;height:24px;border-radius:50%;transform:translateX(-50%);border:3px solid var(--bg)}
+.gridlines{position:absolute;inset:0;pointer-events:none}
+.gridlines i{position:absolute;top:0;bottom:0;border-left:1px dashed rgba(255,255,255,.06)}
+.today{position:absolute;top:-4px;bottom:-4px;border-left:2px solid var(--fg);opacity:.5}
+/* phases */
+.phase{display:grid;grid-template-columns:76px 1fr;gap:22px;align-items:start}
+.pnum{width:64px;height:64px;border-radius:50%;border:2px solid var(--accent);display:grid;place-items:center;font-size:24px;font-weight:800}
+.pnum.ev{border-color:var(--evento);background:rgba(244,63,94,.12)}
+.dates{display:inline-block;font-size:13px;font-weight:700;color:var(--accent-2);background:rgba(139,92,246,.12);border:1px solid rgba(139,92,246,.35);border-radius:999px;padding:4px 12px;margin-bottom:6px}
+.grid{display:grid;gap:14px;margin-top:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card p,.card li{color:var(--fg-2);font-size:14px}
+.card ul{list-style:none;display:flex;flex-direction:column;gap:7px}
+.card li{padding-left:16px;position:relative}
+.card li::before{content:'';position:absolute;left:0;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.card.hl{border-color:rgba(139,92,246,.55);background:linear-gradient(180deg,rgba(139,92,246,.10),var(--surface) 70%)}
+.card.ev{border-color:rgba(244,63,94,.5);background:linear-gradient(180deg,rgba(244,63,94,.10),var(--surface) 70%)}
+/* agenda list */
+.agenda{list-style:none;display:flex;flex-direction:column;gap:0;margin-top:18px}
+.agenda li{display:grid;grid-template-columns:118px 1fr auto;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.agenda li:first-child{border-top:none}
+.agenda .d{font-weight:700;font-variant-numeric:tabular-nums;font-size:14px}
+.agenda .d small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.agenda .t{color:var(--fg-2);font-size:14px}
+.agenda .t b{color:var(--fg)}
+.opt{display:inline-block;font-size:11px;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:1px 8px;margin-left:6px}
+@media(max-width:640px){.agenda li{grid-template-columns:1fr;gap:4px}.phase{grid-template-columns:1fr}.pnum{width:52px;height:52px;font-size:20px}}
+/* countdown chips */
+.cd{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.cd span{min-width:64px;padding:8px 10px;border-radius:12px;text-align:center;background:var(--surface-2);border:1px solid var(--line);font-weight:700;font-size:13px;line-height:1.2}
+.cd span small{display:block;font-weight:400;font-size:11px;color:var(--muted)}
+.cd span.last{background:var(--evento);border-color:var(--evento)}
+.cd span.last small{color:#ffe4e6}
+/* month calendars */
+.months{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px;margin-top:22px}
+.month{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px}
+.month h3{margin-bottom:10px}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.mgrid .wd{font-size:10px;font-weight:700;color:var(--muted);text-align:center;letter-spacing:.06em;padding-bottom:4px}
+.day{aspect-ratio:1;border-radius:9px;background:var(--surface-2);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;cursor:default}
+.day.empty{background:none}
+.day.cap{box-shadow:inset 0 -3px 0 rgba(139,92,246,.7)}
+.day .pips{display:flex;gap:2px;margin-top:3px}
+.day .pips i{width:5px;height:5px;border-radius:50%}
+.day.big{background:var(--evento);color:#fff}
+.day.past{opacity:.35}
+.day[data-tip]:hover{outline:2px solid var(--accent-2)}
+#tip{position:fixed;z-index:20;max-width:280px;background:#000;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:12px;color:var(--fg-2);pointer-events:none;opacity:0;transition:opacity .12s}
+#tip b{color:var(--fg)}
+/* checklist */
+.check{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:18px}
+.check li{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font-size:14px;color:var(--fg-2)}
+.check li::before{content:'';flex-shrink:0;width:18px;height:18px;margin-top:2px;border-radius:5px;border:2px solid var(--accent)}
+.check li b{color:var(--fg)}
+.note{display:flex;gap:12px;align-items:flex-start;padding:14px 18px;border-radius:14px;background:rgba(245,158,11,.08);border:1px solid rgba(245,158,11,.35);color:var(--fg-2);font-size:14px;margin-top:18px}
+.note b{color:#fcd34d}
+footer{padding:36px 0 60px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Brito Mídias · Planejamento de lançamento</div>
+    <h1>Lançamento Pago<br><span>Aurélia Guilherme</span></h1>
+    <p class="lead" style="margin-top:18px">Cronograma completo do primeiro lançamento pago, montado em <b>conta reversa a partir do evento de 16 de janeiro</b>. Cada etapa mostra o que acontece, quando e quem é responsável.</p>
+    <div class="kpis">
+      <div class="kpi"><b>28/11</b><span>1ª reunião de planejamento (ou 01/12)</span></div>
+      <div class="kpi"><b>10/12</b><span>início das campanhas de tráfego</span></div>
+      <div class="kpi"><b>38 dias</b><span>de captação paga (10/12 a 16/01)</span></div>
+      <div class="kpi ev"><b>16/01</b><span>evento ao vivo + oferta do produto</span></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:var(--brito)"></i>Brito Mídias</span>
+      <span><i style="background:var(--cliente)"></i>Aurélia</span>
+      <span><i style="background:var(--juntos)"></i>Juntos</span>
+      <span><i style="background:var(--evento)"></i>Evento</span>
+    </div>
+  </div>
+</header>
+
+<!-- VISÃO GERAL -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Visão geral</div>
+    <h2>O lançamento em uma linha do tempo</h2>
+    <p class="lead">Do planejamento até o fechamento das vendas do produto. A linha branca marca o dia de hoje.</p>
+    <div class="gantt"><div class="g-inner" id="gantt"></div></div>
+  </div>
+</section>
+
+<!-- FASE 1 -->
+<section>
+  <div class="wrap phase">
+    <div class="pnum">1</div>
+    <div>
+      <div class="dates">28/11 a 04/12 · semana 1</div>
+      <div class="eyebrow">Fase de planejamento</div>
+      <h2>Estratégia, acessos e copy</h2>
+      <p class="lead">É a fase mais importante do lançamento. Aqui definimos <b>o que vai ser vendido, como, por quanto e como vai ser entregue</b>, e recebemos os acessos para começar a estrutura.</p>
+
+      <ul class="agenda">
+        <li><div class="d">28/11 · sáb<small>17h</small></div><div class="t"><b>Reunião 1 de planejamento</b>: acessos, informações e início da estratégia</div><span class="who j">Juntos</span></li>
+        <li><div class="d">01/12 · ter<small>17h</small></div><div class="t"><b>Reunião 1</b> (data alternativa, se não der no dia 28) <span class="opt">alternativa</span></div><span class="who j">Juntos</span></li>
+        <li><div class="d">02/12 · qua<small>ou 03/12 · qui · 17h</small></div><div class="t"><b>Reunião 2 de estratégia</b>. Se tudo ficar definido na primeira, esta não é necessária <span class="opt">se precisar</span></div><span class="who j">Juntos</span></li>
+        <li><div class="d">04/12 · sex</div><div class="t"><b>Entrega da copy da página</b> e <b>copy dos criativos</b></div><span class="who b">Brito Mídias</span></li>
+      </ul>
+
+      <div class="grid g2">
+        <div class="card hl">
+          <h3>O que vamos definir</h3>
+          <ul>
+            <li>Estratégia do lançamento</li>
+            <li>O que vamos vender (o ingresso do evento)</li>
+            <li>Como vamos vender</li>
+            <li>O que será vendido depois da aula do dia 16 (produto principal)</li>
+            <li>Como a oferta vai ser feita no evento</li>
+            <li>Preço do ingresso e do produto principal, lotes e valores</li>
+            <li>Como e quando o produto vai ser entregue</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Acessos que precisamos receber</h3>
+          <ul>
+            <li>Gerenciador de negócios e conta de anúncios do Meta</li>
+            <li>Instagram e página do Facebook conectados</li>
+            <li>Plataforma de vendas (Hotmart ou checkout escolhido)</li>
+            <li>Pixel e domínio da página</li>
+            <li>Ferramenta da página (onde ela vai ser construída)</li>
+            <li>Grupo do WhatsApp do evento (como administrador)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FASE 2 -->
+<section>
+  <div class="wrap phase">
+    <div class="pnum">2</div>
+    <div>
+      <div class="dates">07/12 a 09/12 · semana 2</div>
+      <div class="eyebrow">Fase de recursos</div>
+      <h2>Página, criativos e estrutura no ar</h2>
+      <p class="lead">Semana de colocar tudo de pé. A Aurélia constrói a página e grava e edita os criativos a partir da copy entregue. A gente configura a estrutura para as campanhas começarem no dia 10.</p>
+
+      <ul class="agenda">
+        <li><div class="d">09/12 · qua<small>prazo</small></div><div class="t"><b>Página do evento pronta</b>, construída com a copy da Brito Mídias</div><span class="who c">Aurélia</span></li>
+        <li><div class="d">09/12 · qua<small>prazo</small></div><div class="t"><b>Criativos prontos</b>: vídeos gravados e editados, na maioria</div><span class="who c">Aurélia</span></li>
+        <li><div class="d">09/12 · qua</div><div class="t"><b>Configurações</b>: pixel, eventos, UTMs, públicos e campanhas montadas</div><span class="who b">Brito Mídias</span></li>
+        <li><div class="d">10/12 · qui</div><div class="t"><b>Campanhas no ar</b>: começa a captação</div><span class="who b">Brito Mídias</span></li>
+      </ul>
+
+      <div class="grid g3">
+        <div class="card">
+          <span class="who c" style="align-self:flex-start">Aurélia</span>
+          <h3>Página de vendas</h3>
+          <p>Construída pela Aurélia. A Brito Mídias entrega a copy e auxilia na estrutura da página.</p>
+        </div>
+        <div class="card">
+          <span class="who c" style="align-self:flex-start">Aurélia</span>
+          <h3>Criativos</h3>
+          <p>Vídeos gravados e editados pela Aurélia, seguindo a copy dos criativos: gancho, problema, solução (o evento) e chamada para comprar.</p>
+        </div>
+        <div class="card">
+          <span class="who b" style="align-self:flex-start">Brito Mídias</span>
+          <h3>Estrutura de tráfego</h3>
+          <p>Conta revisada, pixel com as conversões, públicos, nomenclatura, UTMs e campanhas de venda do ingresso.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FASE 3 -->
+<section>
+  <div class="wrap phase">
+    <div class="pnum">3</div>
+    <div>
+      <div class="dates">10/12 a 16/01 · 38 dias</div>
+      <div class="eyebrow">Fase de captação paga</div>
+      <h2>Venda dos ingressos e acompanhamento diário</h2>
+      <p class="lead">As campanhas vendem o ingresso do evento. A partir do segundo dia, a Aurélia recebe <b>relatório de vendas todos os dias</b>, e o dashboard fica pronto assim que as primeiras vendas começarem a entrar.</p>
+
+      <ul class="agenda">
+        <li><div class="d">10/12 · qui</div><div class="t"><b>Início das campanhas</b></div><span class="who b">Brito Mídias</span></li>
+        <li><div class="d">11/12 · sex<small>e todos os dias</small></div><div class="t"><b>Relatório diário de vendas</b>: investimento, vendas e custo por venda</div><span class="who b">Brito Mídias</span></li>
+        <li><div class="d">14/12 · seg</div><div class="t"><b>Dashboard do lançamento pronto</b>, construído com as primeiras vendas</div><span class="who b">Brito Mídias</span></li>
+        <li><div class="d">15/12 · ter<small>à tarde</small></div><div class="t"><b>1ª reunião semanal</b> de acompanhamento. Depois, uma por semana, terça ou quinta à tarde <span class="opt">se ela quiser</span></div><span class="who j">Juntos</span></li>
+      </ul>
+
+      <div class="grid g2">
+        <div class="card hl">
+          <h3>Métricas principais</h3>
+          <ul>
+            <li><b style="color:var(--fg)">Investimento</b>: quanto foi para o tráfego</li>
+            <li><b style="color:var(--fg)">Vendas</b>: quantos ingressos foram vendidos</li>
+            <li><b style="color:var(--fg)">Custo por venda</b>: quanto custou cada ingresso</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Métricas para achar o gargalo</h3>
+          <ul>
+            <li>CPM, custo para aparecer</li>
+            <li>CTR, quantos clicam no anúncio</li>
+            <li>Taxa de carregamento da página</li>
+            <li>Conversão da página e do checkout</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FASE 4 -->
+<section>
+  <div class="wrap phase">
+    <div class="pnum">4</div>
+    <div>
+      <div class="dates">14/12 a 23/12 · ou até 04/01 a 08/01</div>
+      <div class="eyebrow">Produção de aquecimento e lembretes</div>
+      <h2>Conteúdos para o grupo e criativos de lembrete</h2>
+      <p class="lead">Com a captação rodando, a Aurélia produz os conteúdos da reta final. O ideal é deixar pronto <b>entre 14 e 23 de dezembro</b>, antes das festas. O prazo final é a semana de <b>4 a 8 de janeiro</b>. A copy de cada conteúdo é construída junto com ela.</p>
+
+      <div class="grid g2">
+        <div class="card hl">
+          <span class="who c" style="align-self:flex-start">Aurélia grava · copy juntos</span>
+          <h3>5 criativos de lembrete</h3>
+          <p>Anúncios curtos para quem já comprou o ingresso, contando os dias até o evento.</p>
+          <div class="cd">
+            <span>5 dias<small>11/01</small></span>
+            <span>4 dias<small>12/01</small></span>
+            <span>3 dias<small>13/01</small></span>
+            <span>2 dias<small>14/01</small></span>
+            <span>Amanhã<small>15/01</small></span>
+            <span class="last">É hoje<small>16/01</small></span>
+          </div>
+        </div>
+        <div class="card hl">
+          <span class="who c" style="align-self:flex-start">Aurélia grava · copy juntos</span>
+          <h3>6 conteúdos de aquecimento</h3>
+          <p>Vídeos ou áudios de <b style="color:var(--fg)">2 a 4 minutos</b> enviados no grupo do WhatsApp, gerando expectativa para o evento: o que ela gostaria que as alunas já soubessem antes da aula.</p>
+          <ul>
+            <li>Conexão com a Aurélia e a história dela</li>
+            <li>O método e o que vai ser trabalhado no evento</li>
+            <li>Depoimentos e resultados de alunas</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FASE 5 -->
+<section>
+  <div class="wrap phase">
+    <div class="pnum">5</div>
+    <div>
+      <div class="dates">06/01 a 15/01 · reta final</div>
+      <div class="eyebrow">Aquecimento e lembretes no ar</div>
+      <h2>Os últimos 10 dias antes do evento</h2>
+      <p class="lead">Os conteúdos de aquecimento entram no grupo ao longo da reta final e os criativos de lembrete rodam nos 5 dias antes do evento, enquanto a captação continua até o dia 16. As datas dos conteúdos abaixo são uma sugestão para fecharmos juntos.</p>
+      <ul class="agenda">
+        <li><div class="d">06/01 · qua</div><div class="t"><b>Aquecimento 1</b> no grupo</div><span class="who c">Aurélia</span></li>
+        <li><div class="d">08/01 · sex</div><div class="t"><b>Aquecimento 2</b> no grupo</div><span class="who c">Aurélia</span></li>
+        <li><div class="d">10/01 · dom</div><div class="t"><b>Aquecimento 3</b> no grupo</div><span class="who c">Aurélia</span></li>
+        <li><div class="d">11/01 a 15/01</div><div class="t"><b>Lembretes no ar</b>: faltam 5, 4, 3, 2 e amanhã</div><span class="who b">Brito Mídias</span></li>
+        <li><div class="d">12/01 · ter</div><div class="t"><b>Aquecimento 4</b> no grupo</div><span class="who c">Aurélia</span></li>
+        <li><div class="d">14/01 · qui</div><div class="t"><b>Aquecimento 5</b> no grupo</div><span class="who c">Aurélia</span></li>
+        <li><div class="d">15/01 · sex</div><div class="t"><b>Aquecimento 6</b> no grupo, véspera do evento</div><span class="who c">Aurélia</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FASE 6 -->
+<section>
+  <div class="wrap phase">
+    <div class="pnum ev">6</div>
+    <div>
+      <div class="dates" style="color:#fda4af;background:rgba(244,63,94,.12);border-color:rgba(244,63,94,.4)">16/01 · sábado</div>
+      <div class="eyebrow" style="color:var(--evento)">Evento</div>
+      <h2>Aula ao vivo e oferta do produto</h2>
+      <p class="lead">No dia 16 acontece a aula e, nela, a oferta do produto principal. Depois do evento, as vendas seguem abertas por <b>pelo menos mais uma semana</b> e só então começa a entrega do produto.</p>
+      <div class="grid g3">
+        <div class="card ev">
+          <h3>16/01 · Evento + oferta</h3>
+          <p>Aula ao vivo para quem comprou o ingresso, com a oferta do produto principal.</p>
+        </div>
+        <div class="card">
+          <h3>16/01 a 23/01 · Vendas abertas</h3>
+          <p>Pelo menos 1 semana de vendas do produto depois da aula, com acompanhamento diário.</p>
+        </div>
+        <div class="card">
+          <h3>A partir de ~25/01 · Entrega</h3>
+          <p>Início da entrega do produto. O calendário de entrega será definido com a Aurélia no planejamento.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDÁRIO -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Calendário</div>
+    <h2>Dia a dia</h2>
+    <p class="lead">Passe o mouse sobre um dia marcado para ver o que acontece. A linha roxa embaixo do dia indica captação ativa.</p>
+    <div class="legend">
+      <span><i style="background:var(--brito)"></i>Brito Mídias</span>
+      <span><i style="background:var(--cliente)"></i>Aurélia</span>
+      <span><i style="background:var(--juntos)"></i>Juntos / reunião</span>
+      <span><i style="background:var(--evento)"></i>Evento</span>
+    </div>
+    <div class="months" id="months"></div>
+  </div>
+</section>
+
+<!-- CHECKLIST -->
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Para fechar no planejamento</div>
+    <h2>Pontos que também entram na estratégia</h2>
+    <p class="lead">Itens do nosso processo de lançamento pago que vamos decidir juntos nas reuniões de planejamento.</p>
+    <ul class="check">
+      <li><span><b>Checkout com order bumps</b>: pelo menos 3 ofertas extras no checkout do ingresso (ex.: gravação do evento).</span></li>
+      <li><span><b>Lotes do ingresso</b>: preço de cada lote e quando vira. Aumento de no máximo 25% por lote para não derrubar o tráfego.</span></li>
+      <li><span><b>Página de obrigado</b>: botão para o grupo do WhatsApp do evento logo após a compra.</span></li>
+      <li><span><b>Mensagem de boas-vindas</b>: acesso, horário do evento e link de uma pesquisa com as compradoras.</span></li>
+      <li><span><b>Instagram preparado</b>: link do evento na bio e um destaque só do evento, mais posts sobre o evento durante a captação.</span></li>
+      <li><span><b>Retarget com single shot</b>: anúncio de oferta única para quem assistiu aos vídeos, chegou na página e não comprou.</span></li>
+      <li><span><b>Verba e exposição máxima</b>: quanto investir na captação e quanto aceitamos ficar expostos antes da venda do produto.</span></li>
+      <li><span><b>Roteiro do evento</b>: abertura, conteúdo prático, momento da oferta e condições de pagamento.</span></li>
+    </ul>
+    <div class="note"><b>!</b><span><b>Fim de ano:</b> a captação passa por Natal e Ano Novo. Nessas datas o custo de anúncio costuma oscilar e a atenção do público cai, por isso vale deixar os criativos de lembrete e aquecimento prontos antes do dia 24/12.</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Brito Mídias · Cronograma do lançamento pago · versão de 27/11/2026. Datas sujeitas a ajuste após a reunião de planejamento.</div>
+</footer>
+
+<div id="tip"></div>
+
+<script>
+const C={b:'var(--brito)',c:'var(--cliente)',j:'var(--juntos)',e:'var(--evento)'};
+// ---------- GANTT ----------
+const start=new Date(2026,10,27), end=new Date(2027,0,31);
+const span=(end-start)/864e5;
+const pos=d=>((d-start)/864e5)/span*100;
+const D=(y,m,d)=>new Date(y,m-1,d);
+const rows=[
+  {l:'Planejamento',s:'reuniões e estratégia',a:D(2026,11,28),z:D(2026,12,3),c:'j'},
+  {l:'Copy da página e criativos',s:'entrega 04/12',a:D(2026,12,4),z:D(2026,12,4),c:'b',dot:1},
+  {l:'Página e criativos',s:'prazo 09/12',a:D(2026,12,4),z:D(2026,12,9),c:'c'},
+  {l:'Configurações',s:'pixel, campanhas, UTMs',a:D(2026,12,7),z:D(2026,12,9),c:'b'},
+  {l:'Captação paga',s:'10/12 a 16/01',a:D(2026,12,10),z:D(2027,1,16),c:'b'},
+  {l:'Relatório diário',s:'a partir de 11/12',a:D(2026,12,11),z:D(2027,1,23),c:'b',op:.45},
+  {l:'Dashboard pronto',s:'14/12',a:D(2026,12,14),z:D(2026,12,14),c:'b',dot:1},
+  {l:'Produção lembretes + aquecimento',s:'ideal 14 a 23/12',a:D(2026,12,14),z:D(2026,12,23),c:'c'},
+  {l:'Prazo final da produção',s:'04 a 08/01',a:D(2027,1,4),z:D(2027,1,8),c:'c',op:.4},
+  {l:'Aquecimento no grupo',s:'6 conteúdos',a:D(2027,1,6),z:D(2027,1,15),c:'c'},
+  {l:'Lembretes no ar',s:'11 a 15/01',a:D(2027,1,11),z:D(2027,1,15),c:'b'},
+  {l:'Evento + oferta',s:'16/01',a:D(2027,1,16),z:D(2027,1,16),c:'e',dot:1},
+  {l:'Vendas do produto',s:'16 a 23/01',a:D(2027,1,16),z:D(2027,1,23),c:'e',op:.6},
+  {l:'Início da entrega',s:'a definir (~25/01)',a:D(2027,1,25),z:D(2027,1,25),c:'j',dot:1}
+];
+let h='<div class="g-head"><div></div><div class="scale">';
+const ticks=[D(2026,11,28),D(2026,12,7),D(2026,12,14),D(2026,12,21),D(2026,12,28),D(2027,1,4),D(2027,1,11),D(2027,1,18),D(2027,1,25)];
+ticks.forEach(t=>h+=`<span style="left:${pos(t)}%">${String(t.getDate()).padStart(2,'0')}/${String(t.getMonth()+1).padStart(2,'0')}</span>`);
+h+=`<span class="m" style="left:${pos(D(2026,12,1))}%">dezembro</span><span class="m" style="left:${pos(D(2027,1,1))}%">janeiro</span></div></div>`;
+const grid=`<div class="gridlines">${ticks.map(t=>`<i style="left:${pos(t)}%"></i>`).join('')}</div>`;
+const today=new Date(); today.setHours(0,0,0,0);
+const todayLine=(today>=start&&today<=end)?`<div class="today" style="left:${pos(today)}%"></div>`:'';
+rows.forEach(r=>{
+  const L=pos(r.a), W=Math.max(pos(new Date(+r.z+864e5))-L,.9);
+  const mark=r.dot?`<div class="dot" style="left:${pos(r.a)+ (100/span)/2}%;background:${C[r.c]}"></div>`
+                  :`<div class="bar" style="left:${L}%;width:${W}%;background:${C[r.c]};opacity:${r.op||1}"></div>`;
+  h+=`<div class="g-row"><div class="lbl">${r.l}<small>${r.s}</small></div><div class="track">${grid}${todayLine}${mark}</div></div>`;
+});
+document.getElementById('gantt').innerHTML=h;
+
+// ---------- MONTH CALENDARS ----------
+const ev={
+ '2026-11-28':[['j','17h · Reunião 1 de planejamento']],
+ '2026-12-01':[['j','17h · Reunião 1 (alternativa) ou reunião 2']],
+ '2026-12-02':[['j','17h · Reunião 2 de estratégia (opção)']],
+ '2026-12-03':[['j','17h · Reunião 2 de estratégia (opção)']],
+ '2026-12-04':[['b','Entrega da copy da página e dos criativos']],
+ '2026-12-07':[['c','Produção da página e dos criativos'],['b','Início das configurações']],
+ '2026-12-08':[['c','Produção da página e dos criativos'],['b','Configurações']],
+ '2026-12-09':[['c','Prazo: página e criativos prontos'],['b','Configurações finais']],
+ '2026-12-10':[['b','Campanhas no ar: início da captação']],
+ '2026-12-11':[['b','1º relatório diário de vendas']],
+ '2026-12-14':[['b','Dashboard pronto'],['c','Início da produção de lembretes e aquecimento']],
+ '2026-12-15':[['j','Reunião semanal (à tarde)']],
+ '2026-12-22':[['j','Reunião semanal (terça ou quinta à tarde)']],
+ '2026-12-23':[['c','Ideal: lembretes e aquecimento prontos']],
+ '2026-12-29':[['j','Reunião semanal (terça ou quinta à tarde)']],
+ '2027-01-04':[['c','Prazo final da produção (04 a 08/01)']],
+ '2027-01-05':[['j','Reunião semanal (terça ou quinta à tarde)']],
+ '2027-01-06':[['c','Aquecimento 1 no grupo']],
+ '2027-01-08':[['c','Aquecimento 2 · fim do prazo de produção']],
+ '2027-01-10':[['c','Aquecimento 3 no grupo']],
+ '2027-01-11':[['b','Lembrete: faltam 5 dias']],
+ '2027-01-12':[['b','Lembrete: faltam 4 dias'],['c','Aquecimento 4'],['j','Reunião semanal (terça ou quinta à tarde)']],
+ '2027-01-13':[['b','Lembrete: faltam 3 dias']],
+ '2027-01-14':[['b','Lembrete: faltam 2 dias'],['c','Aquecimento 5']],
+ '2027-01-15':[['b','Lembrete: é amanhã'],['c','Aquecimento 6']],
+ '2027-01-16':[['e','EVENTO ao vivo + oferta do produto · fim da captação']],
+ '2027-01-23':[['e','Fim previsto das vendas do produto']],
+ '2027-01-25':[['j','Início previsto da entrega (a definir)']]
+};
+const capA=D(2026,12,10), capZ=D(2027,1,16);
+const mNames=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const key=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+let mh='';
+[[2026,10],[2026,11],[2027,0]].forEach(([y,m])=>{
+  const first=new Date(y,m,1), n=new Date(y,m+1,0).getDate();
+  mh+=`<div class="month"><h3>${mNames[m]} ${y}</h3><div class="mgrid">`+['D','S','T','Q','Q','S','S'].map(w=>`<div class="wd">${w}</div>`).join('');
+  for(let i=0;i<first.getDay();i++) mh+='<div class="day empty"></div>';
+  for(let d=1;d<=n;d++){
+    const dt=new Date(y,m,d), k=key(dt), e=ev[k]||[];
+    if(m===10 && d<22){continue}
+    const cls=['day']; if(dt>=capA&&dt<=capZ) cls.push('cap'); if(k==='2027-01-16') cls.push('big'); if(dt<today) cls.push('past');
+    const tip=e.length?` data-tip="${String(d).padStart(2,'0')}/${String(m+1).padStart(2,'0')}||${e.map(x=>x[1]).join('||')}"`:'';
+    const pips=e.length&&!cls.includes('big')?`<span class="pips">${e.map(x=>`<i style="background:${C[x[0]]}"></i>`).join('')}</span>`:'';
+    mh+=`<div class="${cls.join(' ')}"${tip}>${d}${pips}</div>`;
+  }
+  mh+='</div></div>';
+});
+// November: only show from 22 to keep it compact
+mh=mh.replace(/(<h3>novembro 2026<\/h3><div class="mgrid">(?:<div class="wd">.<\/div>){7})(?:<div class="day empty"><\/div>)+/,'$1');
+document.getElementById('months').innerHTML=mh;
+const tipEl=document.getElementById('tip');
+document.querySelectorAll('[data-tip]').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{const p=el.dataset.tip.split('||');tipEl.innerHTML=`<b>${p[0]}</b><br>`+p.slice(1).join('<br>');tipEl.style.opacity=1});
+  el.addEventListener('mousemove',ev=>{tipEl.style.left=Math.min(ev.clientX+14,innerWidth-300)+'px';tipEl.style.top=(ev.clientY+14)+'px'});
+  el.addEventListener('mouseleave',()=>tipEl.style.opacity=0);
+});
+</script>
+</body>
+</html>
