@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Direcionamento de Campanha · Aurélia Guilherme · Brito Mídias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap">
+<style>
+:root{
+  --roxo:#7C3AED;--roxo-dark:#5B21B6;--roxo-deep:#3B0F73;--roxo-light:#A78BFA;--roxo-xlight:#EDE9FE;
+  --preto:#0A0A0A;--ink:#141018;--cinza:#5B5566;--linha:#E7E3EE;--bg:#FFFFFF;--bg-soft:#FAF9FC;
+  --font:'Poppins',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg-soft);color:var(--ink);font-family:var(--font);font-size:16px;font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+b,strong{font-weight:600}
+.wrap{max-width:1000px;margin:0 auto;padding:0 28px}
+.label{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--roxo)}
+.label::before{content:"";width:34px;height:2px;background:currentColor;border-radius:2px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;color:#fff;padding:36px 0 56px;
+  background:radial-gradient(1100px 500px at 78% -10%,rgba(124,58,237,.55),transparent 60%),linear-gradient(150deg,#0A0A0A 0%,#17111F 45%,#3B0F73 100%)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.14) 1px,transparent 1px);
+  background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 60% 30%,#000 10%,transparent 70%);mask-image:radial-gradient(ellipse at 60% 30%,#000 10%,transparent 70%);opacity:.5}
+.hero .wrap{position:relative}
+.brand{display:flex;align-items:center;gap:14px;margin-bottom:44px}
+.brand svg{width:44px;height:44px}
+.brand .word{display:flex;align-items:center;gap:12px;font-weight:300}
+.brand .word b{font-weight:800;font-size:20px}
+.brand .word .bar{width:2px;height:28px;background:rgba(255,255,255,.55)}
+.brand .word span{font-size:20px;letter-spacing:.22em}
+.hero .label{color:var(--roxo-light)}
+.hero h1{font-size:clamp(34px,5.4vw,54px);font-weight:800;letter-spacing:-.02em;line-height:1.05;margin-top:12px}
+.hero h1 span{color:var(--roxo-light)}
+.hero p{color:rgba(255,255,255,.82);max-width:66ch;margin-top:14px}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:28px}
+.meta label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.meta input{font:400 15px var(--font);color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:10px 12px}
+.meta input::placeholder{color:rgba(255,255,255,.45)}
+.meta input:focus{outline:2px solid var(--roxo-light);outline-offset:1px}
+
+/* toolbar */
+.toolbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.toolbar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
+.prog{flex:1;min-width:180px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--cinza)}
+.prog .track{flex:1;height:6px;border-radius:100px;background:var(--roxo-xlight);overflow:hidden}
+.prog .track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--roxo),var(--roxo-dark));transition:width .25s}
+.prog b{color:var(--ink);font-variant-numeric:tabular-nums}
+.saved{font-size:12px;color:var(--cinza);white-space:nowrap}
+.saved::before{content:"●";color:#10B981;margin-right:6px}
+.btn{font:600 14px var(--font);border-radius:10px;padding:10px 18px;cursor:pointer;border:0;background:linear-gradient(90deg,var(--roxo),var(--roxo-dark));color:#fff;display:inline-flex;align-items:center;gap:8px}
+.btn svg{width:16px;height:16px}
+.btn.ghost{background:transparent;color:var(--roxo-dark);border:1.5px solid var(--roxo-light)}
+.btn:focus-visible{outline:2px solid var(--roxo);outline-offset:2px}
+.nav{display:flex;flex-wrap:nowrap;gap:6px;padding-bottom:12px;overflow-x:auto;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a{white-space:nowrap}
+.nav a{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--cinza);border:1px solid var(--linha);border-radius:100px;padding:5px 12px;background:#fff}
+.nav a:hover{color:var(--roxo-dark);border-color:var(--roxo-light)}
+.nav a.done{color:var(--roxo-dark);border-color:var(--roxo-light);background:var(--roxo-xlight)}
+
+/* sections */
+main{padding:28px 0 60px}
+.sec{background:#fff;border:1px solid var(--linha);border-radius:20px;padding:28px;margin-top:22px;scroll-margin-top:120px}
+.sec h2{font-size:clamp(22px,3vw,28px);font-weight:700;line-height:1.2;margin:8px 0 6px}
+.sec .intro{color:var(--cinza);font-size:15px;max-width:70ch}
+.q{padding:20px 0;border-top:1px solid var(--linha)}
+.sec .q:first-of-type{margin-top:16px}
+.q > .qt{display:flex;gap:12px;align-items:baseline;font-weight:600;font-size:16px;color:var(--ink);line-height:1.35}
+.q > .qt .n{flex-shrink:0;font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--roxo);min-width:30px}
+.q .hint{font-size:13px;color:var(--cinza);margin:4px 0 0 42px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0 42px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt span{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:400;padding:8px 14px;border:1px solid var(--linha);border-radius:100px;cursor:pointer;background:var(--bg-soft);transition:all .12s;color:var(--ink)}
+.opt span::before{content:"";width:14px;height:14px;border:1.5px solid var(--roxo-light);background:#fff;flex-shrink:0}
+.opt.radio span::before{border-radius:50%}
+.opt.check span::before{border-radius:4px}
+.opt span:hover{border-color:var(--roxo-light)}
+.opt input:checked + span{background:var(--roxo-xlight);border-color:var(--roxo);color:var(--roxo-deep);font-weight:500}
+.opt.radio input:checked + span::before{border-color:var(--roxo);background:radial-gradient(circle,var(--roxo) 0 45%,#fff 50%)}
+.opt.check input:checked + span::before{border-color:var(--roxo);background:var(--roxo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.opt input:focus-visible + span{outline:2px solid var(--roxo);outline-offset:2px}
+.field{margin:12px 0 0 42px}
+.field input[type=text],.field input[type=date],.field input[type=number],.field textarea{width:100%;font:400 15px/1.5 var(--font);color:var(--ink);background:var(--bg-soft);border:1px solid var(--linha);border-radius:12px;padding:10px 14px}
+.field textarea{min-height:76px;resize:vertical}
+.field input:focus,.field textarea:focus{outline:2px solid var(--roxo-light);outline-offset:0;background:#fff}
+.field .sub{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--cinza);margin-bottom:6px}
+.row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.other{display:none}
+.other.on{display:block}
+.printval{display:none}
+.endbar{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px}
+.note{margin-top:14px;font-size:13px;color:var(--cinza);text-align:center}
+footer{background:var(--ink);color:rgba(255,255,255,.65);padding:30px 0 40px;font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px}
+footer .brand{margin:0}
+footer .brand svg{width:30px;height:30px}
+footer .brand .word b,footer .brand .word span{font-size:15px;color:#fff}
+footer .brand .word .bar{height:20px}
+@media(max-width:640px){.opts,.field,.q .hint{margin-left:0}.sec{padding:20px}}
+
+/* ---------- PDF ---------- */
+@media print{
+  @page{size:A4;margin:14mm 12mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{background:#fff;font-size:12px}
+  .toolbar,.endbar,.note,.nav,footer{display:none!important}
+  .hero{padding:18px 0 22px}
+  .hero .brand{margin-bottom:14px}
+  .hero h1{font-size:28px}
+  .hero p{display:none}
+  .meta input{border:none;background:transparent;padding:2px 0;color:#fff}
+  main{padding:8px 0}
+  .sec{border:none;border-radius:0;padding:12px 0 0;margin-top:10px;break-inside:auto}
+  .sec h2{font-size:18px;break-after:avoid}
+  .sec .intro{display:none}
+  .q{padding:9px 0;break-inside:avoid}
+  .q > .qt{font-size:12.5px}
+  .q .hint{display:none}
+  .opts,.field{margin-left:42px;margin-top:5px}
+  .opt:not(:has(input:checked)){display:none}
+  .opt span{padding:3px 10px;font-size:11.5px}
+  .opts:not(:has(input:checked))::after{content:"Sem resposta";font-size:11.5px;color:#9a94a6;font-style:italic}
+  .field textarea,.field input{display:none}
+  .printval{display:block;white-space:pre-wrap;font-size:12px;color:var(--ink);border-left:3px solid var(--roxo-light);padding:2px 0 2px 10px}
+  .printval.empty{color:#9a94a6;font-style:italic;border-left-color:var(--linha)}
+  .field .sub{margin-bottom:2px;font-size:9.5px}
+  .other:not(.on){display:none!important}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-label="BM Mídias">
+        <polygon points="50,4 90,27 90,73 50,96 10,73 10,27"></polygon><polygon points="50,33 65,59 35,59"></polygon>
+        <line x1="50" y1="4" x2="50" y2="33"></line><line x1="90" y1="73" x2="65" y2="59"></line><line x1="10" y1="73" x2="35" y2="59"></line>
+        <line x1="90" y1="27" x2="50" y2="33"></line><line x1="90" y1="27" x2="65" y2="59"></line><line x1="50" y1="96" x2="65" y2="59"></line>
+        <line x1="50" y1="96" x2="35" y2="59"></line><line x1="10" y1="27" x2="35" y2="59"></line><line x1="10" y1="27" x2="50" y2="33"></line>
+      </svg>
+      <span class="word"><b>BM</b><i class="bar"></i><span>MÍDIAS</span></span>
+    </div>
+    <div class="label">Direcionamento de campanha</div>
+    <h1>Lançamento Pago<br><span>Aurélia Guilherme</span></h1>
+    <p>Roteiro da reunião de planejamento: o que precisamos definir para o evento pago de 16/01 e a oferta do Desafio Pompoarismo Raiz ao Vivo. As respostas ficam salvas neste navegador enquanto você preenche. No final, baixe o PDF.</p>
+    <div class="meta">
+      <label>Data da reunião<input type="text" data-k="meta_data" placeholder="ex.: 01/12/2026, 17h"></label>
+      <label>Participantes<input type="text" data-k="meta_part" placeholder="Rafael, Aurélia..."></label>
+      <label>Próxima reunião<input type="text" data-k="meta_prox" placeholder="data e horário"></label>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <div class="wrap">
+    <div class="prog"><span><b id="pcount">0</b> de <b id="ptotal">0</b> respondidas</span><span class="track"><i id="pbar"></i></span></div>
+    <span class="saved" id="saved">Salvo neste navegador</span>
+    <button class="btn" type="button" id="pdf1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Baixar PDF</button>
+  </div>
+  <div class="wrap"><nav class="nav" id="nav"></nav></div>
+</div>
+
+<main>
+  <div class="wrap" id="form"></div>
+  <div class="wrap">
+    <div class="endbar">
+      <button class="btn" type="button" id="pdf2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Baixar PDF</button>
+      <button class="btn ghost" type="button" id="clear">Limpar respostas</button>
+    </div>
+    <p class="note">No botão Baixar PDF, escolha <b>Salvar como PDF</b> no destino da impressão. O PDF mostra só as opções marcadas e os textos preenchidos.<br>As respostas ficam guardadas só neste navegador e computador: atualizar a página não apaga, mas outro aparelho não vê.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 100 100" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-label="BM Mídias">
+        <polygon points="50,4 90,27 90,73 50,96 10,73 10,27"></polygon><polygon points="50,33 65,59 35,59"></polygon>
+        <line x1="50" y1="4" x2="50" y2="33"></line><line x1="90" y1="73" x2="65" y2="59"></line><line x1="10" y1="73" x2="35" y2="59"></line>
+        <line x1="90" y1="27" x2="50" y2="33"></line><line x1="90" y1="27" x2="65" y2="59"></line><line x1="50" y1="96" x2="65" y2="59"></line>
+        <line x1="50" y1="96" x2="35" y2="59"></line><line x1="10" y1="27" x2="35" y2="59"></line><line x1="10" y1="27" x2="50" y2="33"></line>
+      </svg>
+      <span class="word"><b>BM</b><i class="bar"></i><span>MÍDIAS</span></span>
+    </div>
+    <span>Direcionamento de campanha · Lançamento pago Aurélia Guilherme · <a href="../lancamento-jan27/" style="color:#A78BFA">ver cronograma</a></span>
+  </div>
+</footer>
+
+<script>
+/* r = escolha única · c = múltipla escolha · t = texto curto · a = texto longo · d = data
+   other:true abre um campo quando "Outro" é marcado · extra: campos de texto adicionais */
+const S=[
+ {id:'s1',t:'Data e contexto',i:'Abrir a reunião por aqui: confirma se o calendário continua valendo.',q:[
+  {k:'evento_data',l:'O evento de 16/01 está mantido?',ty:'r',o:['Sim, mantido em 16/01','Mudou de data','Ainda não definido'],extra:[['evento_nova','Se mudou, nova data']]},
+  {k:'teste_is',l:'O que é o "teste anterior com o Treino IS" citado no documento mestre?',ty:'r',o:['Os anúncios do Treino IS no ar desde 28/11','Outro lançamento antes do Desafio','Outro'],other:true},
+  {k:'teste_res',l:'Como está indo esse teste?',h:'Investimento, vendas, custo por venda e qual criativo vende mais.',ty:'a'},
+  {k:'turma_ini',l:'Quando começa a turma do Desafio (1º encontro)?',ty:'r',o:['Terça 26/01','Terça 02/02','Terça 09/02','Outra'],other:true}
+ ]},
+ {id:'s2',t:'O evento pago (ingresso)',i:'O documento mestre não fala do evento de entrada. Esta é a parte que define a copy da página e dos criativos.',q:[
+  {k:'ev_base',l:'Qual é a base da aula?',ty:'r',o:['Formato do Danadinha na CAMA (aulão sem acessórios)','Tema novo, pensado para o Desafio','Outro'],other:true},
+  {k:'ev_tema',l:'Tema e promessa da aula',h:'Em uma frase: o que ela vai ensinar no dia 16.',ty:'a'},
+  {k:'ev_pratica',l:'O que a aluna sai fazendo no fim da aula?',h:'Workshop pago precisa ser prático.',ty:'a'},
+  {k:'ev_horario',l:'Horário do evento (16/01 é sábado)',ty:'r',o:['Manhã','Tarde','Noite'],extra:[['ev_hora','Horário exato']]},
+  {k:'ev_duracao',l:'Duração',ty:'r',o:['1h30','2h','2h30','3h ou mais']},
+  {k:'ev_onde',l:'Onde vai ser transmitido?',ty:'r',o:['Zoom','YouTube não listado','Live na área de membros Hotmart','StreamYard','Outro'],other:true},
+  {k:'ev_preco',l:'Preço do ingresso (1º lote)',ty:'r',o:['R$ 17','R$ 27','R$ 37','R$ 47','R$ 67','Outro'],other:true},
+  {k:'ev_lotes',l:'Quantos lotes?',ty:'r',o:['1 (preço único)','2','3','4'],extra:[['ev_lotes_det','Preço e data de virada de cada lote (aumento de no máximo 25% por lote)','a']]},
+  {k:'ev_checkout',l:'Checkout do ingresso',ty:'r',o:['Hotmart','Kiwify','Zouti','Outro'],other:true},
+  {k:'ev_grupo',l:'Quem administra o grupo do WhatsApp do evento?',ty:'r',o:['Aurélia','Assistente dela','Brito Mídias','Outro'],other:true},
+  {k:'ev_replay',l:'O evento fica gravado para quem comprou?',ty:'r',o:['Não, só ao vivo','Sim, por alguns dias','Só como order bump (gravação paga)']}
+ ]},
+ {id:'s3',t:'Oferta do Desafio',i:'Pendências 1 a 4 do documento mestre. O prazo do kit define até quando o carrinho fica aberto.',q:[
+  {k:'of_valor',l:'Valor do Desafio',ty:'r',o:['R$ 997 confirmado','Outro valor'],other:true},
+  {k:'of_kit',l:'Kit Pompoarismo',ty:'r',o:['Incluso no valor','Opcional, pago à parte','Não entra']},
+  {k:'of_parc',l:'Parcelamento',ty:'r',o:['12x com juros da aluna','12x sem juros','Outro'],other:true},
+  {k:'of_bonus',l:'Bônus do Desafio',ty:'c',o:['Treino IS (curso gravado)','Manual da Mulher Gostosa','Acessórios sem Medo','Personal Pompoarismo Avançado','Ebooks','Outro'],other:true},
+  {k:'of_aovivo',l:'Condição especial para quem comprar durante a aula?',ty:'r',o:['Sim','Não'],extra:[['of_aovivo_det','Qual condição']]},
+  {k:'of_kituso',l:'Em qual encontro o kit começa a ser usado?',ty:'r',o:['Encontro 4','Encontro 5','Encontro 6']},
+  {k:'of_kitprazo',l:'Prazo de envio do kit',ty:'t',ph:'ex.: até 10 dias úteis para todo o Brasil',extra:[['of_ultima','Última data de compra que ainda garante o kit','d']]},
+  {k:'of_carrinho',l:'Carrinho aberto até',ty:'r',o:['23/01 (1 semana)','25/01','30/01','Outra'],other:true},
+  {k:'of_down',l:'Downsell para quem não comprar o Desafio',ty:'r',o:['Treino IS + kit','Só Treino IS','Não ter downsell','Outro'],other:true,extra:[['of_down_preco','Preço do downsell']]},
+  {k:'of_atend',l:'A atendente de vendas interna vai atuar no carrinho?',ty:'r',o:['Sim','Não','A definir'],extra:[['of_atend_nome','Nome e contato']]}
+ ]},
+ {id:'s4',t:'Order bumps do ingresso',i:'Pelo menos 3. Precisa parecer coisa nova, não um pedaço do evento. Treino IS e kit ficam de fora porque fazem parte do Desafio.',q:[
+  {k:'ob_itens',l:'Quais entram como order bump?',ty:'c',o:['Gravação do evento','Manual da Mulher Gostosa','Desafio 7 Dias de Tesão com o Espelho','Combo de 4 ebooks','Tantra a 2','Danadinha na CAMA','Outro'],other:true},
+  {k:'ob_precos',l:'Preço de cada order bump',ty:'a',ph:'ex.: Gravação R$ 97 · Manual R$ 37 · Combo R$ 27'}
+ ]},
+ {id:'s5',t:'Dados para o planejamento',i:'Sem isso a meta e a verba ficam no chute.',q:[
+  {k:'dd_rel',l:'Relatório da Hotmart com vendas por produto (últimos 12 meses)',ty:'r',o:['Vai enviar','Já enviou','Não tem']},
+  {k:'dd_top',l:'Produto que mais vende hoje',ty:'r',o:['Treino IS','Kit Pompoarismo','Danadinha na CAMA','Manual da Mulher Gostosa','Outro'],other:true},
+  {k:'dd_fat',l:'Faturamento médio por mês e ticket médio',ty:'t'},
+  {k:'dd_lanc',l:'Já fez lançamento antes?',ty:'r',o:['Sim, pago','Sim, gratuito','Não'],extra:[['dd_lanc_res','Resultados (investimento, vendas, faturamento)','a']]},
+  {k:'dd_base',l:'Tamanho da base',ty:'t',ph:'Alunas · contatos no WhatsApp · e-mails'},
+  {k:'dd_idade',l:'Faixa etária de quem compra',ty:'c',o:['25 a 34','35 a 44','45 a 54','55 a 64','65+']},
+  {k:'dd_regiao',l:'Região ou observações sobre o público',ty:'t'},
+  {k:'dd_verba',l:'Verba de tráfego para a captação',ty:'r',o:['Até R$ 5 mil','R$ 5 a 10 mil','R$ 10 a 20 mil','Mais de R$ 20 mil','Outro'],other:true},
+  {k:'dd_expo',l:'Exposição máxima aceita',h:'Quanto ela aceita gastar a mais em anúncio do que volta em ingressos, até a venda do Desafio.',ty:'t'}
+ ]},
+ {id:'s6',t:'Acessos',i:'Marque o que já foi liberado.',q:[
+  {k:'ac_ok',l:'Acessos recebidos',ty:'c',o:['Conta de anúncios 4','Gerenciador de Negócios','Página do Facebook','Instagram','Hotmart','Pixel','Domínio','Ferramenta da página','Grupo do WhatsApp do evento']},
+  {k:'ac_pend',l:'Pendências e observações dos acessos',ty:'a'}
+ ]},
+ {id:'s7',t:'Escopo e operação',i:'Quem faz o quê e os prazos.',q:[
+  {k:'es_brito',l:'Entregas da Brito Mídias confirmadas',ty:'c',o:['Copy da página','Copy da página B (se a 1ª não converter)','Copy dos criativos','Copy do WhatsApp (lembretes e aquecimento)','Tráfego pago','Relatório diário de vendas','Dashboard']},
+  {k:'es_aur',l:'Entregas da Aurélia confirmadas',ty:'c',o:['Construção da página','Gravação e edição dos criativos','5 criativos de lembrete','6 conteúdos de aquecimento','Aula do evento']},
+  {k:'es_prazos',l:'Prazos confirmados',ty:'c',o:['Copy em 04/12','Página pronta em 09/12','Criativos em 09/12','Campanhas no ar em 10/12','Lembretes e aquecimento até 23/12']},
+  {k:'es_qtd',l:'Quantos criativos ela entrega até 09/12?',ty:'r',o:['3 a 5','6 a 10','Mais de 10']},
+  {k:'es_reuniao',l:'Reunião semanal de acompanhamento',ty:'r',o:['Terça à tarde','Quinta à tarde','Não precisa']},
+  {k:'es_equipe',l:'Equipe dela',h:'Assistente, atendente de vendas, logística do kit: quem entra no grupo do projeto.',ty:'a'}
+ ]},
+ {id:'s8',t:'Comunicação e anúncios',i:'O Meta não aceita apelo sexual: anúncios e página do ingresso falam de assoalho pélvico, consciência corporal, controle e confiança.',q:[
+  {k:'co_tom',l:'Tom dos anúncios alinhado com ela?',ty:'r',o:['Sim','Sim, com ressalvas','Não'],extra:[['co_tom_obs','Ressalvas']]},
+  {k:'co_dep',l:'Depoimentos reais e autorizados para os criativos',ty:'r',o:['Tem e pode usar','Vai coletar','Não tem']},
+  {k:'co_gineco',l:'O aval da ginecologista pode aparecer nos anúncios?',ty:'r',o:['Sim','Não','Verificar com a médica']},
+  {k:'co_proib',l:'Palavras, temas ou imagens que não podem aparecer',ty:'a'}
+ ]},
+ {id:'s9',t:'Fechamento',i:'',q:[
+  {k:'fx_obs',l:'Observações gerais',ty:'a'},
+  {k:'fx_next',l:'Próximos passos e responsáveis',ty:'a'}
+ ]}
+];
+
+const KEY='bm_direcionamento_aurelia_v1';
+let data={}; try{data=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){data={}}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+let n=0, html='', nav='';
+S.forEach((s,si)=>{
+  nav+=`<a href="#${s.id}" data-sec="${s.id}">${si+1}. ${s.t}</a>`;
+  html+=`<section class="sec" id="${s.id}"><div class="label">Bloco ${si+1}</div><h2>${s.t}</h2>${s.i?`<p class="intro">${s.i}</p>`:''}`;
+  s.q.forEach(q=>{
+    n++;
+    html+=`<div class="q" data-q="${q.k}"><div class="qt"><span class="n">${String(n).padStart(2,'0')}</span><span>${q.l}</span></div>${q.h?`<p class="hint">${q.h}</p>`:''}`;
+    if(q.ty==='r'||q.ty==='c'){
+      const type=q.ty==='r'?'radio':'checkbox';
+      html+=`<div class="opts">`+q.o.map(o=>`<label class="opt ${q.ty==='r'?'radio':'check'}"><input type="${type}" name="${q.k}" value="${esc(o)}"><span>${esc(o)}</span></label>`).join('')+`</div>`;
+      if(q.other) html+=`<div class="field other" data-other="${q.k}"><span class="sub">Qual?</span><input type="text" data-k="${q.k}_outro"><div class="printval"></div></div>`;
+    } else {
+      const tag = q.ty==='a' ? `<textarea data-k="${q.k}" placeholder="${esc(q.ph||'')}"></textarea>` : `<input type="${q.ty==='d'?'date':'text'}" data-k="${q.k}" placeholder="${esc(q.ph||'')}">`;
+      html+=`<div class="field">${tag}<div class="printval"></div></div>`;
+    }
+    (q.extra||[]).forEach(([k,l,t])=>{
+      const tag = t==='a' ? `<textarea data-k="${k}"></textarea>` : `<input type="${t==='d'?'date':'text'}" data-k="${k}">`;
+      html+=`<div class="field"><span class="sub">${l}</span>${tag}<div class="printval"></div></div>`;
+    });
+    html+=`</div>`;
+  });
+  html+=`</section>`;
+});
+document.getElementById('form').innerHTML=html;
+document.getElementById('nav').innerHTML=nav;
+document.getElementById('ptotal').textContent=n;
+
+// restore
+document.querySelectorAll('[data-k]').forEach(el=>{ if(data[el.dataset.k]!=null) el.value=data[el.dataset.k]; });
+document.querySelectorAll('.opts input').forEach(el=>{ const v=data[el.name]; if(Array.isArray(v)?v.includes(el.value):v===el.value) el.checked=true; });
+
+function autosize(t){t.style.height='auto';t.style.height=Math.max(76,t.scrollHeight+2)+'px'}
+function refresh(){
+  // outros
+  document.querySelectorAll('.other').forEach(f=>{const k=f.dataset.other; const on=[...document.querySelectorAll(`input[name="${k}"]:checked`)].some(i=>/^Outr[oa]/.test(i.value)||i.value==='Mudou de data'||i.value==='Outro valor'); f.classList.toggle('on',on)});
+  // progresso
+  let done=0;
+  document.querySelectorAll('.q').forEach(q=>{
+    const any=[...q.querySelectorAll('input[type=radio],input[type=checkbox]')].some(i=>i.checked) || [...q.querySelectorAll('[data-k]')].some(i=>i.value.trim());
+    q.dataset.done=any?1:0; if(any) done++;
+  });
+  document.getElementById('pcount').textContent=done;
+  document.getElementById('pbar').style.width=(done/n*100)+'%';
+  S.forEach(s=>{const qs=[...document.querySelectorAll(`#${s.id} .q`)]; document.querySelector(`[data-sec="${s.id}"]`).classList.toggle('done',qs.length&&qs.every(q=>q.dataset.done==='1'))});
+}
+let tmr;
+function save(){
+  const d={};
+  document.querySelectorAll('[data-k]').forEach(el=>{ if(el.value) d[el.dataset.k]=el.value; });
+  S.forEach(s=>s.q.forEach(q=>{ if(q.ty==='r'){const c=document.querySelector(`input[name="${q.k}"]:checked`); if(c) d[q.k]=c.value;} if(q.ty==='c'){const c=[...document.querySelectorAll(`input[name="${q.k}"]:checked`)].map(i=>i.value); if(c.length) d[q.k]=c;} }));
+  data=d; try{localStorage.setItem(KEY,JSON.stringify(d)); document.getElementById('saved').textContent='Salvo às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});}catch(e){document.getElementById('saved').textContent='Não foi possível salvar'}
+}
+document.addEventListener('input',e=>{ if(e.target.tagName==='TEXTAREA') autosize(e.target); refresh(); clearTimeout(tmr); tmr=setTimeout(save,300); });
+document.addEventListener('change',()=>{ refresh(); save(); });
+document.querySelectorAll('textarea').forEach(autosize);
+refresh();
+
+// PDF
+function preparePrint(){
+  document.querySelectorAll('.field').forEach(f=>{
+    const el=f.querySelector('[data-k]'), pv=f.querySelector('.printval'); if(!el||!pv) return;
+    let v=el.value.trim();
+    if(el.type==='date'&&v){const [y,m,d]=v.split('-'); v=`${d}/${m}/${y}`;}
+    pv.textContent=v||'Sem resposta'; pv.classList.toggle('empty',!v);
+  });
+}
+function doPrint(){ preparePrint(); const t=document.title; const dt=(data.meta_data||'').replace(/[^\d]/g,'').slice(0,8); document.title='Direcionamento - Aurelia Guilherme'+(dt?' - '+dt:''); window.print(); setTimeout(()=>document.title=t,500); }
+window.addEventListener('beforeprint',preparePrint);
+document.getElementById('pdf1').onclick=doPrint;
+document.getElementById('pdf2').onclick=doPrint;
+document.getElementById('clear').onclick=()=>{ if(confirm('Apagar todas as respostas deste navegador? Isso não pode ser desfeito.')){ localStorage.removeItem(KEY); location.reload(); } };
+</script>
+</body>
+</html>
